@@ -7,13 +7,50 @@ import { Tabua } from "@/components/decor/Tabua";
 import { FundoDeSeccao } from "@/components/decor/FundoDeSeccao";
 import { fotosEm } from "@/lib/images-linguas";
 import { site, fullAddress } from "@/lib/site";
-import { horasEm } from "@/lib/horario";
+import {
+  horasEm,
+  datasEm,
+  gruposDeDias,
+  hojeEmLisboa,
+  periodoFechado,
+  periodosEmVigor,
+} from "@/lib/horario";
+import { em } from "@/lib/texto";
+import { HorariosEspeciais, type AvisoEspecial } from "@/components/HorariosEspeciais";
 import { linguaActual, dicionario } from "@/lib/dicionario/servidor";
+
+/* "Terça a sábado": o segundo dia em minúscula, menos em inglês, onde os
+   dias da semana têm sempre maiúscula ("Tuesday to Saturday"). */
+function minusculaSeFor(dia: string, lang: string): string {
+  return lang === "en" ? dia : dia.toLowerCase();
+}
 
 export async function Encontrar() {
   const lang = await linguaActual();
   const dic = await dicionario();
   const fotos = fotosEm(lang);
+
+  /*
+    Os horários especiais, já escritos na língua da página. O filtro pela data
+    do build tira do HTML os que já tinham acabado; os que acabam depois do
+    build tira-os o browser (`HorariosEspeciais`).
+  */
+  const avisos: AvisoEspecial[] = periodosEmVigor(site.specialHours, hojeEmLisboa()).map(
+    (periodo) => ({
+      ate: periodo.ate,
+      nome: periodo.nome ? em(periodo.nome, lang) : undefined,
+      datas: datasEm(periodo, lang),
+      linhas: periodoFechado(periodo)
+        ? null
+        : gruposDeDias(periodo.horario, lang).map((grupo) => ({
+            dias:
+              grupo.primeiro === grupo.ultimo
+                ? dic.dias[grupo.primeiro]
+                : `${dic.dias[grupo.primeiro]} ${dic.encontrar.diasAte} ${minusculaSeFor(dic.dias[grupo.ultimo], lang)}`,
+            horas: grupo.horas,
+          })),
+    }),
+  );
 
   return (
     <section id="encontrar-nos" className="relative scroll-mt-20 bg-breu">
@@ -107,6 +144,14 @@ export async function Encontrar() {
                   );
                 })}
               </dl>
+
+              {/* Por baixo da tabela e não em vez dela — ver lib/horario.ts. */}
+              <HorariosEspeciais
+                avisos={avisos}
+                titulo={dic.encontrar.especial}
+                encerrado={dic.encontrar.encerrado}
+                folga={dic.encontrar.folga}
+              />
             </Tabua>
 
             {/* Tábua própria, pequena: era a última linha de texto solto da

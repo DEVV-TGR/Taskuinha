@@ -146,6 +146,11 @@ export const pt = {
     titulo: "Encontrar-nos",
     horario: "Horário",
     folga: "Folga",
+    /* O aviso dos horários especiais, por baixo da tabela — ver lib/horario.ts. */
+    especial: "Horário especial",
+    encerrado: "Encerrado",
+    /* Entre dois dias: "Terça a sábado". */
+    diasAte: "a",
     aviso: "Ao fim de semana a casa enche. Vale a pena telefonar antes de vir.",
     mapa:
       "Mapa com a localização da Taskuinha na Avenida dos Banhos, Vila Chã",

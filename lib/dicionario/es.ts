@@ -107,6 +107,9 @@ export const es = {
     titulo: "Encontrarnos",
     horario: "Horario",
     folga: "Cerrado",
+    especial: "Horario especial",
+    encerrado: "Cerrado",
+    diasAte: "a",
     aviso:
       "Los fines de semana la casa se llena. Merece la pena llamar antes de venir.",
     mapa: "Mapa con la ubicación de la Taskuinha en la Avenida dos Banhos, Vila Chã",

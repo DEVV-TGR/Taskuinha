@@ -1,5 +1,9 @@
 import casa from "@/data/casa.json";
-import { especificacaoDeHorario, type EntradaDeHorario } from "@/lib/horario";
+import {
+  especificacaoDeHorario,
+  type EntradaDeHorario,
+  type PeriodoEspecial,
+} from "@/lib/horario";
 
 /*
   Fonte de verdade do site.
@@ -24,6 +28,12 @@ import { especificacaoDeHorario, type EntradaDeHorario } from "@/lib/horario";
 */
 
 const horario = casa.horario as readonly EntradaDeHorario[];
+
+/*
+  O `?? []` é para um `casa.json` gravado antes de os horários especiais
+  existirem. O `as` porque o JSON importado tipa `[]` como `never[]`.
+*/
+const periodos = ((casa as { periodos?: unknown }).periodos ?? []) as readonly PeriodoEspecial[];
 
 export const site = {
   name: "Taskuinha",
@@ -57,6 +67,14 @@ export const site = {
   },
 
   hours: horario,
+
+  /*
+    Os horários especiais (de X a Y data). Não entram no JSON-LD: o
+    `specialOpeningHoursSpecification` ficava no HTML gerado no build, e um
+    período acabado continuava a ser anunciado ao Google até ao deploy
+    seguinte. Ver `lib/horario.ts`.
+  */
+  specialHours: periodos,
 
   /*
     Formato schema.org, para o JSON-LD. Calculado do `hours` acima e não

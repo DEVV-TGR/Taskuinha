@@ -51,6 +51,7 @@ Alias de importação: `@/*` → raiz do projecto. Ex.: `@/lib/site`, `@/compone
 | Quero mudar… | Ficheiro |
 |---|---|
 | Morada, telefone, horário, redes sociais | `data/casa.json` |
+| Horários especiais (de X a Y data, ou férias) — editam-se no painel, em «A casa» | `data/casa.json` → `periodos`; regras em `lib/horario.ts` |
 | Pratos, preços e traduções da ementa | `data/ementa.json` |
 | Coordenadas, mapa, nome e descrição da casa | `lib/site.ts` |
 | Os 6 destaques da página inicial | `lib/menu.ts` → `destaques` (**têm de ser 6**) |

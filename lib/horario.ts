@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import type { Texto } from "@/lib/texto";
 
 /*
   O horário da casa.
@@ -149,4 +150,117 @@ export function especificacaoDeHorario(
   }
 
   return faixas;
+}
+
+/*
+  ## Os horários especiais
+
+  Um período com datas — de 1 de julho a 31 de agosto, de 23 a 27 de
+  dezembro — em que a casa tem outro horário. É a tabela de sete dias outra
+  vez, só válida entre as duas datas, para a segunda poder continuar de folga
+  no horário de verão. Um período com os sete dias de folga é a casa
+  fechada: são as férias, sem precisar de uma forma à parte.
+
+  No site **não substitui a tabela normal**: aparece por baixo dela, como
+  aviso, desde que é gravado até ao fim do último dia (decidido pelo Gonçalo
+  a 11/12/2026). Quem lê em junho fica a saber do horário de verão.
+
+  As datas são `AAAA-MM-DD`, sem hora: um dia de calendário em Portugal, que
+  se compara como texto.
+
+  O nome é texto livre do dono ("Verão", "Férias") e opcional. É um `Texto`,
+  como os da ementa: o português é obrigatório se houver nome, e uma língua
+  sem tradução mostra o português.
+*/
+export type PeriodoEspecial = {
+  nome?: Texto;
+  de: string;
+  ate: string;
+  horario: EntradaDeHorario[];
+};
+
+/** Um período com os sete dias de folga: a casa fechada. */
+export function periodoFechado(periodo: PeriodoEspecial): boolean {
+  return periodo.horario.every((entrada) => entrada.fechado === true);
+}
+
+/* `en-CA` escreve as datas como AAAA-MM-DD, que se comparam como texto. */
+const diaEmLisboa = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Europe/Lisbon",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+/** O dia de hoje em Portugal, como AAAA-MM-DD. */
+export function hojeEmLisboa(agora: Date = new Date()): string {
+  return diaEmLisboa.format(agora);
+}
+
+/** Os períodos que ainda não acabaram, por ordem de início. */
+export function periodosEmVigor(
+  periodos: readonly PeriodoEspecial[],
+  hoje: string,
+): PeriodoEspecial[] {
+  return periodos
+    .filter((periodo) => periodo.ate >= hoje)
+    .sort((a, b) => a.de.localeCompare(b.de));
+}
+
+/*
+  "1 de julho a 31 de agosto", "1 July – 31 August", na língua pedida.
+
+  O `formatRange` do `Intl` é que sabe como cada língua junta duas datas, e
+  junta-as bem: "23 – 27 de dezembro" sem repetir o mês. O ano só aparece
+  quando o período atravessa o fim do ano — de resto é o deste ano ou do
+  próximo, e quem lê sabe qual.
+
+  `timeZone: "UTC"` porque `new Date("2026-07-01")` é meia-noite em UTC: lida
+  noutro fuso, a data podia recuar um dia.
+*/
+export function datasEm(periodo: PeriodoEspecial, lang: Locale): string {
+  const de = new Date(`${periodo.de}T00:00:00Z`);
+  const ate = new Date(`${periodo.ate}T00:00:00Z`);
+  const comAno = periodo.de.slice(0, 4) !== periodo.ate.slice(0, 4);
+
+  const formato = new Intl.DateTimeFormat(lang, {
+    timeZone: "UTC",
+    day: "numeric",
+    month: "long",
+    ...(comAno ? { year: "numeric" } : {}),
+  });
+
+  return periodo.de === periodo.ate ? formato.format(de) : formato.formatRange(de, ate);
+}
+
+export type GrupoDeDias = {
+  primeiro: Dia;
+  ultimo: Dia;
+  /** `null` é folga. */
+  horas: string | null;
+};
+
+/*
+  Dias seguidos com o mesmo horário, juntos: "Terça a sábado, 10h00 às 02h00".
+
+  O aviso por baixo da tabela é uma nota, não uma segunda tabela de sete
+  linhas — com os dias juntos, um horário de verão típico cabe em duas.
+*/
+export function gruposDeDias(
+  horario: readonly EntradaDeHorario[],
+  lang: Locale,
+): GrupoDeDias[] {
+  const grupos: GrupoDeDias[] = [];
+
+  for (const entrada of horario) {
+    const horas = horasEm(entrada, lang);
+    const ultimo = grupos.at(-1);
+    if (ultimo && ultimo.horas === horas) {
+      ultimo.ultimo = entrada.dia;
+      continue;
+    }
+    grupos.push({ primeiro: entrada.dia, ultimo: entrada.dia, horas });
+  }
+
+  return grupos;
 }
