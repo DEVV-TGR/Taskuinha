@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-13T16:42:07.877Z",
+  "actualizado": "2026-12-13T16:54:11.654Z",
   "telefone": {
     "mostrar": "229 285 079",
     "tel": "+351229285079"
@@ -57,33 +57,27 @@
         },
         {
           "dia": "terca",
-          "abre": "10:00",
-          "fecha": "23:00"
+          "fechado": true
         },
         {
           "dia": "quarta",
-          "abre": "10:00",
-          "fecha": "23:00"
+          "fechado": true
         },
         {
           "dia": "quinta",
-          "abre": "10:00",
-          "fecha": "23:00"
+          "fechado": true
         },
         {
           "dia": "sexta",
-          "abre": "10:00",
-          "fecha": "23:00"
+          "fechado": true
         },
         {
           "dia": "sabado",
-          "abre": "10:00",
-          "fecha": "23:00"
+          "fechado": true
         },
         {
           "dia": "domingo",
-          "abre": "10:00",
-          "fecha": "20:00"
+          "fechado": true
         }
       ],
       "nome": {
