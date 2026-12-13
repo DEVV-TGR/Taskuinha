@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-08-15T17:45:53.000Z",
+  "actualizado": "2026-12-13T16:40:58.007Z",
   "telefone": {
     "mostrar": "229 285 079",
     "tel": "+351229285079"
@@ -11,15 +11,123 @@
     "concelho": "Vila do Conde"
   },
   "horario": [
-    { "dia": "segunda", "fechado": true },
-    { "dia": "terca", "abre": "10:00", "fecha": "23:00" },
-    { "dia": "quarta", "abre": "10:00", "fecha": "23:00" },
-    { "dia": "quinta", "abre": "10:00", "fecha": "23:00" },
-    { "dia": "sexta", "abre": "10:00", "fecha": "23:00" },
-    { "dia": "sabado", "abre": "10:00", "fecha": "23:00" },
-    { "dia": "domingo", "abre": "10:00", "fecha": "20:00" }
+    {
+      "dia": "segunda",
+      "fechado": true
+    },
+    {
+      "dia": "terca",
+      "abre": "10:00",
+      "fecha": "23:00"
+    },
+    {
+      "dia": "quarta",
+      "abre": "10:00",
+      "fecha": "23:00"
+    },
+    {
+      "dia": "quinta",
+      "abre": "10:00",
+      "fecha": "23:00"
+    },
+    {
+      "dia": "sexta",
+      "abre": "10:00",
+      "fecha": "23:00"
+    },
+    {
+      "dia": "sabado",
+      "abre": "10:00",
+      "fecha": "23:00"
+    },
+    {
+      "dia": "domingo",
+      "abre": "10:00",
+      "fecha": "20:00"
+    }
   ],
-  "periodos": [],
+  "periodos": [
+    {
+      "de": "2026-12-25",
+      "ate": "2026-12-25",
+      "horario": [
+        {
+          "dia": "segunda",
+          "fechado": true
+        },
+        {
+          "dia": "terca",
+          "abre": "10:00",
+          "fecha": "23:00"
+        },
+        {
+          "dia": "quarta",
+          "abre": "10:00",
+          "fecha": "23:00"
+        },
+        {
+          "dia": "quinta",
+          "abre": "10:00",
+          "fecha": "23:00"
+        },
+        {
+          "dia": "sexta",
+          "abre": "10:00",
+          "fecha": "23:00"
+        },
+        {
+          "dia": "sabado",
+          "abre": "10:00",
+          "fecha": "23:00"
+        },
+        {
+          "dia": "domingo",
+          "abre": "10:00",
+          "fecha": "20:00"
+        }
+      ],
+      "nome": {
+        "pt": "Natal"
+      }
+    },
+    {
+      "de": "2027-01-01",
+      "ate": "2027-01-08",
+      "horario": [
+        {
+          "dia": "segunda",
+          "fechado": true
+        },
+        {
+          "dia": "terca",
+          "fechado": true
+        },
+        {
+          "dia": "quarta",
+          "fechado": true
+        },
+        {
+          "dia": "quinta",
+          "fechado": true
+        },
+        {
+          "dia": "sexta",
+          "fechado": true
+        },
+        {
+          "dia": "sabado",
+          "fechado": true
+        },
+        {
+          "dia": "domingo",
+          "fechado": true
+        }
+      ],
+      "nome": {
+        "pt": "Ferias"
+      }
+    }
+  ],
   "links": {
     "instagram": "https://www.instagram.com/taskuinhadopirata/",
     "facebook": "https://www.facebook.com/pages/Taskuinha/641723082553326",
