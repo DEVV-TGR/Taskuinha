@@ -277,6 +277,99 @@ export function validarEmenta(dados: unknown): Problema[] {
   return problemas;
 }
 
+/*
+  Uma tabela de sete dias, de segunda a domingo — o horário normal e o de
+  cada período especial têm a mesma forma.
+*/
+function validarSeteDias(horario: unknown, qual: string, problemas: Problema[]): void {
+  if (!Array.isArray(horario) || horario.length !== dias.length) {
+    problemas.push(`${qual} tem de ter os sete dias.`);
+    return;
+  }
+  for (const [i, entrada] of horario.entries()) {
+    const e = entrada as Record<string, unknown>;
+    if (e?.dia !== dias[i]) {
+      problemas.push(`${qual} tem de vir por ordem, de segunda a domingo.`);
+      return;
+    }
+    if (e.fechado === true) continue;
+    for (const campo of ["abre", "fecha"] as const) {
+      if (typeof e[campo] !== "string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(e[campo])) {
+        problemas.push(`${qual}, ${dias[i]}: as horas escrevem-se como 10:00 ou 23:30.`);
+      }
+    }
+  }
+}
+
+/* Um dia que existe no calendário: `2026-02-30` tem a forma certa e não é. */
+function dataValida(valor: unknown): valor is string {
+  if (typeof valor !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(valor)) return false;
+  const data = new Date(`${valor}T00:00:00Z`);
+  return !Number.isNaN(data.getTime()) && data.toISOString().slice(0, 10) === valor;
+}
+
+/*
+  Os horários especiais (ver `lib/horario.ts`).
+
+  Dois períodos não se podem sobrepor: o site mostrava os dois, e quem lê
+  não tinha como saber qual vale no dia em que se cruzam.
+
+  O tecto de períodos é contra o acidente, como os outros — ninguém marca
+  mais de vinte horários especiais à frente.
+*/
+const MAXIMO_DE_PERIODOS = 20;
+
+function validarPeriodos(periodos: unknown, problemas: Problema[]): void {
+  if (periodos === undefined) return;
+  if (!Array.isArray(periodos)) {
+    problemas.push("Os horários especiais têm de ser uma lista.");
+    return;
+  }
+  if (periodos.length > MAXIMO_DE_PERIODOS) {
+    problemas.push(`No máximo ${MAXIMO_DE_PERIODOS} horários especiais.`);
+    return;
+  }
+
+  const validos: { de: string; ate: string; qual: string }[] = [];
+
+  for (const [i, periodo] of periodos.entries()) {
+    const p = periodo as Record<string, unknown>;
+    const qual = `O horário especial nº ${i + 1}`;
+
+    if (typeof p !== "object" || p === null) {
+      problemas.push(`${qual} está estragado.`);
+      continue;
+    }
+    if (p.nome !== undefined && !eTexto(p.nome, LIMITES.titulo)) {
+      problemas.push(
+        `${qual}: o nome, se houver, tem de estar em português e ter menos de ` +
+          `${LIMITES.titulo} caracteres em cada língua.`,
+      );
+    }
+
+    const datasBoas = dataValida(p.de) && dataValida(p.ate);
+    if (!datasBoas) {
+      problemas.push(`${qual} precisa de uma data de início e de uma data de fim.`);
+    } else if ((p.ate as string) < (p.de as string)) {
+      problemas.push(`${qual} acaba antes de começar.`);
+    } else {
+      validos.push({ de: p.de as string, ate: p.ate as string, qual });
+    }
+
+    validarSeteDias(p.horario, qual, problemas);
+  }
+
+  validos.sort((a, b) => a.de.localeCompare(b.de));
+  for (let i = 1; i < validos.length; i++) {
+    if (validos[i].de <= validos[i - 1].ate) {
+      problemas.push(
+        `${validos[i - 1].qual} e o nº ${validos[i].qual.split("nº ")[1]} ` +
+          `têm dias em comum. Cada dia só pode ter um horário especial.`,
+      );
+    }
+  }
+}
+
 /** Os problemas do `data/casa.json`. */
 export function validarCasa(dados: unknown): Problema[] {
   const problemas: Problema[] = [];
@@ -303,23 +396,8 @@ export function validarCasa(dados: unknown): Problema[] {
     }
   }
 
-  if (!Array.isArray(horario) || horario.length !== dias.length) {
-    problemas.push("O horário tem de ter os sete dias.");
-  } else {
-    for (const [i, entrada] of horario.entries()) {
-      const e = entrada as Record<string, unknown>;
-      if (e?.dia !== dias[i]) {
-        problemas.push(`O horário tem de vir por ordem, de segunda a domingo.`);
-        break;
-      }
-      if (e.fechado === true) continue;
-      for (const campo of ["abre", "fecha"] as const) {
-        if (typeof e[campo] !== "string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(e[campo])) {
-          problemas.push(`${dias[i]}: as horas escrevem-se como 10:00 ou 23:30.`);
-        }
-      }
-    }
-  }
+  validarSeteDias(horario, "O horário", problemas);
+  validarPeriodos((dados as Record<string, unknown>).periodos, problemas);
 
   const lig = links as Record<string, unknown> | undefined;
   for (const campo of ["instagram", "facebook", "tripadvisor", "restaurantGuru"]) {

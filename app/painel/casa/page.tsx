@@ -1,16 +1,8 @@
 import { exigirSessao } from "@/lib/painel/porta";
 import { ler, CAMINHO_CASA, ErroDoGithub } from "@/lib/painel/github";
 import { Cabecalho } from "@/components/painel/Cabecalho";
-import { EditorDaCasa } from "@/components/painel/EditorDaCasa";
+import { EditorDaCasa, type Casa as DadosDaCasa } from "@/components/painel/EditorDaCasa";
 import { Aviso } from "@/components/painel/Aviso";
-import type { Dia } from "@/lib/horario";
-
-type Casa = {
-  telefone: { mostrar: string; tel: string };
-  morada: { rua: string; codigoPostal: string; localidade: string; concelho: string };
-  horario: { dia: Dia; fechado?: boolean; abre?: string; fecha?: string }[];
-  links: Record<string, string>;
-};
 
 /*
   Os contactos e o horário.
@@ -27,7 +19,7 @@ export default async function Casa() {
 
   let ficheiro;
   try {
-    ficheiro = await ler<Casa>(CAMINHO_CASA);
+    ficheiro = await ler<DadosDaCasa>(CAMINHO_CASA);
   } catch (erro) {
     return (
       <>
