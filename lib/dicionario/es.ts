@@ -12,9 +12,9 @@ import type { Dicionario } from "./pt";
 */
 export const es = {
   meta: {
-    titulo: "Taberna a la orilla del mar en Vila Chã",
+    titulo: "Tasca a la orilla del mar en Vila Chã",
     descricao:
-      "Taberna de petiscos frente a la playa de Vila Chã, Vila do Conde. Marisco fresco, terraza mirando al Atlántico y el Camino de Santiago pasando por la puerta.",
+      "Tasca de petiscos frente a la playa de Vila Chã, Vila do Conde. Marisco fresco, terraza mirando al Atlántico y el Camino de Santiago pasando por la puerta.",
     palavras: [
       "restaurante Vila Chã",
       "marisco Vila do Conde",
@@ -25,7 +25,7 @@ export const es = {
     ementaTitulo: "Carta",
     ementaDescricao:
       "Entrantes, snacks, bocadillos y tostas de la Taskuinha do Pirata, en Vila Chã, con la carta de cervezas, vinos y bar.",
-    ogAlt: "Taskuinha do Pirata, taberna a la orilla del mar en Vila Chã",
+    ogAlt: "Taskuinha do Pirata, tasca a la orilla del mar en Vila Chã",
   },
 
   geral: {
@@ -69,13 +69,13 @@ export const es = {
   hero: {
     titulo: "El mar está a veinte pasos.",
     frase:
-      "Taberna de petiscos en Vila Chã. Marisco fresco, terraza tranquila y la bebida puede irse contigo hasta la arena.",
+      "Tasca de petiscos en Vila Chã. Marisco fresco, terraza tranquila y la bebida puede irse contigo hasta la arena.",
   },
 
   casa: {
     titulo: "La casa",
     p1: "Le llaman el Pirata. El nombre se le pegó y ahí quedó, como se pega todo en un pueblo pequeño.",
-    p2: "La Taskuinha es una taberna de pescadores en la Avenida dos Banhos, con el mar al otro lado de la carretera. Sirve petiscos, no platos de bandera: almejas, calamares, buñuelos de bacalao, y percebes cuando el mar deja cogerlos.",
+    p2: "La Taskuinha es una tasca de pescadores en la Avenida dos Banhos, con el mar al otro lado de la carretera. Sirve petiscos, no platos de bandera: almejas, calamares, buñuelos de bacalao, y percebes cuando el mar deja cogerlos.",
     p3: "Hay terraza en la parte de atrás para quien busca tranquilidad, y está la barra para quien no la busca. La bebida puede salir por la puerta e ir a ver la puesta de sol contigo.",
   },
 

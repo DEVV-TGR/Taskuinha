@@ -40,7 +40,7 @@ export const site = {
   fullName: "Taskuinha do Pirata",
   legalName: "Rumoceano - Taskuinha",
   description:
-    "Taberna de petiscos em frente à praia de Vila Chã, Vila do Conde. Marisco fresco, esplanada virada ao Atlântico e o Caminho de Santiago a passar à porta.",
+    "Tasquinha de petiscos em frente à praia de Vila Chã, Vila do Conde. Marisco fresco, esplanada virada ao Atlântico e o Caminho de Santiago a passar à porta.",
   /*
     Com `www.`, e não sem: o `taskuinhapirata.pt` responde 308 para o `www`,
     portanto é o `www` que é a morada e não o atalho para ela. Deste valor
