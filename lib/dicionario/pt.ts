@@ -43,9 +43,9 @@ type Dia = HorarioDia;
 
 export const pt = {
   meta: {
-    titulo: "Taberna à beira-mar em Vila Chã",
+    titulo: "Tasquinha à beira-mar em Vila Chã",
     descricao:
-      "Taberna de petiscos em frente à praia de Vila Chã, Vila do Conde. Marisco fresco, esplanada virada ao Atlântico e o Caminho de Santiago a passar à porta.",
+      "Tasquinha de petiscos em frente à praia de Vila Chã, Vila do Conde. Marisco fresco, esplanada virada ao Atlântico e o Caminho de Santiago a passar à porta.",
     palavras: [
       "restaurante Vila Chã",
       "petiscos Vila do Conde",
@@ -56,7 +56,7 @@ export const pt = {
     ementaTitulo: "Ementa",
     ementaDescricao:
       "Entradas, snacks, sandes e tostas da Taskuinha do Pirata, em Vila Chã, com a carta de cervejas, vinhos e bar.",
-    ogAlt: "Taskuinha do Pirata, taberna à beira-mar em Vila Chã",
+    ogAlt: "Taskuinha do Pirata, tasquinha à beira-mar em Vila Chã",
   },
 
   /* Frases que aparecem em mais do que um sítio. */
@@ -103,13 +103,13 @@ export const pt = {
   hero: {
     titulo: "O mar fica a vinte passos.",
     frase:
-      "Taberna de petiscos em Vila Chã. Marisco fresco, esplanada calma e a bebida pode ir contigo até à areia.",
+      "Tasquinha de petiscos em Vila Chã. Marisco fresco, esplanada calma e a bebida pode ir contigo até à areia.",
   },
 
   casa: {
     titulo: "A casa",
     p1: "Chamam-lhe o Pirata. O nome pegou-se e ficou, como se pega tudo numa terra pequena.",
-    p2: "A Taskuinha é uma taberna de pescadores na Avenida dos Banhos, com o mar do outro lado da estrada. Serve petiscos, não pratos de bandeira: amêijoas, lulas, pataniscas, e percebes quando o mar deixa apanhar.",
+    p2: "A Taskuinha é uma tasquinha de pescadores na Avenida dos Banhos, com o mar do outro lado da estrada. Serve petiscos, não pratos de bandeira: amêijoas, lulas, pataniscas, e percebes quando o mar deixa apanhar.",
     p3: "Há esplanada nas traseiras para quem quer sossego, e há o balcão para quem não quer. A bebida pode sair porta fora e ir ver o pôr do sol contigo.",
   },
 

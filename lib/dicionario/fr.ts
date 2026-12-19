@@ -12,9 +12,9 @@ import type { Dicionario } from "./pt";
 */
 export const fr = {
   meta: {
-    titulo: "Taverne en bord de mer à Vila Chã",
+    titulo: "Petite tasca en bord de mer à Vila Chã",
     descricao:
-      "Taverne à petiscos face à la plage de Vila Chã, Vila do Conde. Fruits de mer frais, terrasse tournée vers l'Atlantique et le Chemin de Saint-Jacques qui passe devant la porte.",
+      "Petite tasca à petiscos face à la plage de Vila Chã, Vila do Conde. Fruits de mer frais, terrasse tournée vers l'Atlantique et le Chemin de Saint-Jacques qui passe devant la porte.",
     palavras: [
       "restaurant Vila Chã",
       "fruits de mer Vila do Conde",
@@ -25,7 +25,7 @@ export const fr = {
     ementaTitulo: "Carte",
     ementaDescricao:
       "Entrées, snacks, sandwichs et tartines de la Taskuinha do Pirata, à Vila Chã, avec la carte des bières, des vins et du bar.",
-    ogAlt: "Taskuinha do Pirata, taverne en bord de mer à Vila Chã",
+    ogAlt: "Taskuinha do Pirata, petite tasca en bord de mer à Vila Chã",
   },
 
   geral: {
@@ -69,13 +69,13 @@ export const fr = {
   hero: {
     titulo: "La mer est à vingt pas.",
     frase:
-      "Taverne à petiscos à Vila Chã. Fruits de mer frais, terrasse tranquille, et le verre peut vous accompagner jusqu'au sable.",
+      "Petite tasca à petiscos à Vila Chã. Fruits de mer frais, terrasse tranquille, et le verre peut vous accompagner jusqu'au sable.",
   },
 
   casa: {
     titulo: "La maison",
     p1: "On l'appelle le Pirate. Le surnom a pris et il est resté, comme tout prend dans un petit village.",
-    p2: "La Taskuinha est une taverne de pêcheurs sur l'Avenida dos Banhos, la mer de l'autre côté de la route. On y sert des petiscos, pas des plats de prestige : palourdes, calmars, beignets de morue, et pouces-pieds quand la mer laisse les cueillir.",
+    p2: "La Taskuinha est une petite tasca de pêcheurs sur l'Avenida dos Banhos, la mer de l'autre côté de la route. On y sert des petiscos, pas des plats de prestige : palourdes, calmars, beignets de morue, et pouces-pieds quand la mer laisse les cueillir.",
     p3: "Il y a une terrasse à l'arrière pour qui cherche le calme, et le comptoir pour qui ne le cherche pas. Le verre peut sortir par la porte et aller voir le coucher de soleil avec vous.",
   },
 

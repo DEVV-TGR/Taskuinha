@@ -25,9 +25,9 @@ import type { Dicionario } from "./pt";
 */
 export const en = {
   meta: {
-    titulo: "Seaside tavern in Vila Chã",
+    titulo: "Seaside tasca in Vila Chã",
     descricao:
-      "A petiscos tavern facing the beach at Vila Chã, Vila do Conde. Fresh seafood, a terrace looking out on the Atlantic and the Camino de Santiago passing the door.",
+      "A petiscos tasca facing the beach at Vila Chã, Vila do Conde. Fresh seafood, a terrace looking out on the Atlantic and the Camino de Santiago passing the door.",
     palavras: [
       "restaurant Vila Chã",
       "seafood Vila do Conde",
@@ -38,7 +38,7 @@ export const en = {
     ementaTitulo: "Menu",
     ementaDescricao:
       "Starters, snacks, sandwiches and toasties at Taskuinha do Pirata in Vila Chã, with the beer, wine and bar list.",
-    ogAlt: "Taskuinha do Pirata, a seaside tavern in Vila Chã",
+    ogAlt: "Taskuinha do Pirata, a seaside tasca in Vila Chã",
   },
 
   geral: {
@@ -82,13 +82,13 @@ export const en = {
   hero: {
     titulo: "The sea is twenty steps away.",
     frase:
-      "A petiscos tavern in Vila Chã. Fresh seafood, a quiet terrace, and your drink can go with you down to the sand.",
+      "A petiscos tasca in Vila Chã. Fresh seafood, a quiet terrace, and your drink can go with you down to the sand.",
   },
 
   casa: {
     titulo: "The house",
     p1: "They call him the Pirate. The name stuck and stayed, the way everything sticks in a small place.",
-    p2: "A Taskuinha is a fishermen's tavern on Avenida dos Banhos, with the sea on the other side of the road. It serves petiscos, not showpiece dishes: clams, squid, salt cod fritters, and goose barnacles when the sea lets them be picked.",
+    p2: "A Taskuinha is a fishermen's tasca on Avenida dos Banhos, with the sea on the other side of the road. It serves petiscos, not showpiece dishes: clams, squid, salt cod fritters, and goose barnacles when the sea lets them be picked.",
     p3: "There is a terrace out the back for anyone who wants quiet, and the counter for anyone who doesn't. Your drink can go out the door and watch the sunset with you.",
   },
 
